@@ -1,0 +1,2990 @@
+<div class="app-layout">
+
+  <!-- ================= SIDEBAR ================= -->
+
+  <aside class="sidebar">
+
+    <!-- LOGO -->
+    <div class="logo-section">
+
+      <div class="logo-icon">
+        AP
+      </div>
+
+      <div>
+        <h2>Assignment</h2>
+        <span>Portal</span>
+      </div>
+
+    </div>
+
+
+    <!-- ROLE SWITCHER -->
+    <div class="role-switcher">
+
+      <label>View As</label>
+
+      <select [(ngModel)]="activeRole" (ngModelChange)="switchRole($event)">
+
+        <option value="superadmin">
+          Super Admin
+        </option>
+
+        <option value="teacher">
+          Teacher
+        </option>
+
+        <option value="student">
+          Student
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <div class="menu-title">
+      MAIN MENU
+    </div>
+
+
+    <nav class="sidebar-menu">
+
+      <!-- DASHBOARD -->
+      <a class="menu-item" [class.active]="activePage === 'dashboard'" (click)="activePage = 'dashboard'">
+
+        <span class="menu-icon">⌂</span>
+        <span>Dashboard</span>
+
+      </a>
+
+
+      <!-- ASSIGNMENTS -->
+      <a *ngIf="activeRole === 'superadmin' || activeRole === 'teacher'" class="menu-item"
+        [class.active]="activePage === 'assignments'" (click)="activePage = 'assignments'">
+
+        <span class="menu-icon">▣</span>
+        <span>Assignments</span>
+
+      </a>
+
+
+      <!-- MY ASSIGNMENTS -->
+      <a *ngIf="activeRole === 'student'" class="menu-item" [class.active]="activePage === 'my-assignments'"
+        (click)="activePage = 'my-assignments'">
+
+        <span class="menu-icon">▣</span>
+        <span>My Assignments</span>
+
+      </a>
+
+
+      <!-- STUDENTS -->
+      <a *ngIf="activeRole === 'superadmin' || activeRole === 'teacher'" class="menu-item"
+        [class.active]="activePage === 'students'" (click)="activePage = 'students'">
+
+        <span class="menu-icon">👨‍🎓</span>
+        <span>Students</span>
+
+      </a>
+
+
+      <!-- TEACHERS -->
+      <a *ngIf="activeRole === 'superadmin'" class="menu-item" [class.active]="activePage === 'teachers'"
+        (click)="activePage = 'teachers'">
+
+        <span class="menu-icon">👨‍🏫</span>
+        <span>Teachers</span>
+
+      </a>
+
+
+      <!-- SUBMISSIONS -->
+      <a *ngIf="activeRole === 'superadmin' || activeRole === 'teacher'" class="menu-item"
+        [class.active]="activePage === 'submissions'" (click)="activePage = 'submissions'">
+
+        <span class="menu-icon">✓</span>
+        <span>Submissions</span>
+
+      </a>
+
+
+      <!-- MY SUBMISSIONS -->
+      <a *ngIf="activeRole === 'student'" class="menu-item" [class.active]="activePage === 'my-submissions'"
+        (click)="activePage = 'my-submissions'">
+
+        <span class="menu-icon">✓</span>
+        <span>My Submissions</span>
+
+      </a>
+
+    </nav>
+
+
+    <!-- ACCOUNT -->
+    <div class="sidebar-bottom">
+
+      <div class="menu-title">
+        ACCOUNT
+      </div>
+
+
+      <!-- SETTINGS -->
+      <a class="menu-item" [class.active]="activePage === 'settings'" (click)="activePage = 'settings'">
+
+        <span class="menu-icon">⚙</span>
+        <span>Settings</span>
+
+      </a>
+
+
+      <!-- USER -->
+      <div class="user-box">
+
+        <div class="user-avatar">
+          P
+        </div>
+
+        <div>
+
+          <strong>
+
+            {{
+            activeRole === 'superadmin'
+            ? 'Super Admin'
+            : activeRole === 'teacher'
+            ? 'Teacher'
+            : 'Student'
+            }}
+
+          </strong>
+
+          <small>
+
+            {{
+            activeRole === 'superadmin'
+            ? 'Administrator'
+            : activeRole === 'teacher'
+            ? 'Teacher'
+            : 'Student'
+            }}
+
+          </small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <!-- ================= MAIN AREA ================= -->
+
+  <main class="main-content">
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="top-header">
+
+      <div>
+
+        <h1>
+
+          {{
+          activePage === 'dashboard'
+          ? 'Dashboard'
+          : activePage === 'assignments'
+          ? 'Assignments'
+          : activePage === 'my-assignments'
+          ? 'My Assignments'
+          : activePage === 'students'
+          ? 'Students'
+          : activePage === 'teachers'
+          ? 'Teachers'
+          : activePage === 'submissions'
+          ? 'Submissions'
+          : activePage === 'my-submissions'
+          ? 'My Submissions'
+          : 'Settings'
+          }}
+
+        </h1>
+
+        <p>
+          Assignment Management System
+        </p>
+
+      </div>
+
+
+      <div class="header-right">
+
+        <button class="role-btn">
+
+          {{
+          activeRole === 'superadmin'
+          ? '👑 Super Admin'
+          : activeRole === 'teacher'
+          ? '👨‍🏫 Teacher'
+          : '👨‍🎓 Student'
+          }}
+
+          <span>⌄</span>
+
+        </button>
+
+
+        <div class="notification">
+
+          🔔
+
+          <span class="notification-dot"></span>
+
+        </div>
+
+
+        <div class="profile">
+
+          <div class="profile-avatar">
+            P
+          </div>
+
+          <div>
+
+            <strong>
+
+              {{
+              activeRole === 'superadmin'
+              ? 'Super Admin'
+              : activeRole === 'teacher'
+              ? 'Teacher'
+              : 'Student'
+              }}
+
+            </strong>
+
+            <small>
+
+              {{
+              activeRole === 'superadmin'
+              ? 'Administrator'
+              : activeRole === 'teacher'
+              ? 'Teacher'
+              : 'Student'
+              }}
+
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- ================= PAGE CONTENT ================= -->
+
+    <div class="page-content">
+
+
+      <!-- ================================================= -->
+      <!-- DASHBOARD -->
+      <!-- ================================================= -->
+
+      <div *ngIf="activePage === 'dashboard'">
+
+        <!-- WELCOME -->
+
+        <div class="welcome">
+
+          <h2>
+
+            Welcome back,
+
+            {{
+            activeRole === 'superadmin'
+            ? 'Super Admin'
+            : activeRole === 'teacher'
+            ? 'Teacher'
+            : 'Student'
+            }}
+
+            👋
+
+          </h2>
+
+          <p>
+            Here's what's happening with your assignments today.
+          </p>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats-grid">
+
+
+          <!-- TOTAL ASSIGNMENTS -->
+
+          <div class="stat-card">
+
+            <div class="stat-icon blue">
+              A
+            </div>
+
+            <div>
+
+              <span>
+                Total Assignments
+              </span>
+
+              <h3>
+                {{ assignments.length }}
+              </h3>
+
+            </div>
+
+          </div>
+
+
+          <!-- ACTIVE ASSIGNMENTS -->
+
+          <div class="stat-card">
+
+            <div class="stat-icon green">
+              ✓
+            </div>
+
+            <div>
+
+              <span>
+                Active Assignments
+              </span>
+
+              <h3>
+                {{ assignments.length }}
+              </h3>
+
+            </div>
+
+          </div>
+
+
+          <!-- TOTAL MARKS -->
+
+          <div class="stat-card">
+
+            <div class="stat-icon purple">
+              M
+            </div>
+
+            <div>
+
+              <span>
+                Total Marks
+              </span>
+
+              <h3>
+                {{ getTotalMarks() }}
+              </h3>
+
+            </div>
+
+          </div>
+
+
+          <!-- UPCOMING -->
+
+          <div class="stat-card">
+
+            <div class="stat-icon orange">
+              D
+            </div>
+
+            <div>
+
+              <span>
+                Upcoming
+              </span>
+
+              <h3>
+                {{ assignments.length }}
+              </h3>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- RECENT ASSIGNMENTS -->
+
+        <div class="content-card">
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Recent Assignments
+              </h2>
+
+              <p>
+                Latest assignments in the system
+              </p>
+
+            </div>
+
+
+            <button class="primary-btn" (click)="
+                activePage =
+                activeRole === 'student'
+                  ? 'my-assignments'
+                  : 'assignments'
+              ">
+
+              View All
+
+            </button>
+
+          </div>
+
+
+          <div class="table-wrapper">
+
+            <table>
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    Assignment
+                  </th>
+
+                  <th>
+                    Due Date
+                  </th>
+
+                  <th>
+                    Total Marks
+                  </th>
+
+                  <th>
+                    Status
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+                <tr *ngFor="let assignment of assignments.slice(0, 5)">
+
+                  <td>
+
+                    <strong>
+                      {{ assignment.title }}
+                    </strong>
+
+                  </td>
+
+
+                  <td>
+
+                    {{
+                    assignment.dueDate
+                    | date:'dd MMM yyyy, hh:mm a'
+                    }}
+
+                  </td>
+
+
+                  <td>
+
+                    {{ assignment.totalMarks }}
+
+                  </td>
+
+
+                  <td>
+
+                    <span class="status active-status">
+                      Active
+                    </span>
+
+                  </td>
+
+                </tr>
+
+
+                <tr *ngIf="assignments.length === 0">
+
+                  <td colspan="4" class="no-data">
+
+                    No assignments found.
+
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- ASSIGNMENTS -->
+      <!-- ================================================= -->
+
+      <div *ngIf="activePage === 'assignments'">
+
+
+        <!-- VIEW ASSIGNMENT -->
+
+        <div class="content-card view-card" *ngIf="showView && selectedAssignment">
+
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Assignment Details
+              </h2>
+
+              <p>
+                View complete assignment information
+              </p>
+
+            </div>
+
+
+            <button class="close-btn" type="button" (click)="closeView()">
+
+              ✕
+
+            </button>
+
+          </div>
+
+
+          <div class="assignment-details">
+
+
+            <!-- TITLE -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Assignment Title
+              </span>
+
+              <strong>
+                {{ selectedAssignment.title }}
+              </strong>
+
+            </div>
+
+
+            <!-- TEACHER -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Teacher ID
+              </span>
+
+              <strong>
+                {{ selectedAssignment.teacherId }}
+              </strong>
+
+            </div>
+
+
+            <!-- DUE DATE -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Due Date
+              </span>
+
+              <strong>
+
+                {{
+                selectedAssignment.dueDate
+                | date:'dd MMM yyyy, hh:mm a'
+                }}
+
+              </strong>
+
+            </div>
+
+
+            <!-- MARKS -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Total Marks
+              </span>
+
+              <strong>
+                {{ selectedAssignment.totalMarks }}
+              </strong>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Status
+              </span>
+
+              <strong>
+
+                {{
+                selectedAssignment.isActive
+                ? 'Active'
+                : 'Inactive'
+                }}
+
+              </strong>
+
+            </div>
+
+
+            <!-- CREATED -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Created Date
+              </span>
+
+              <strong>
+
+                {{
+                selectedAssignment.createdDate
+                | date:'dd MMM yyyy, hh:mm a'
+                }}
+
+              </strong>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="detail-item full-width">
+
+              <span class="detail-label">
+                Description
+              </span>
+
+              <p class="full-description">
+
+                {{
+                selectedAssignment.description
+                || 'No description available.'
+                }}
+
+              </p>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+              <button type="button" class="secondary-btn" (click)="closeView()">
+
+                Close
+
+              </button>
+
+
+              <button type="button" class="primary-btn" (click)="
+                  editAssignment(selectedAssignment);
+                  closeView()
+                ">
+
+                Edit Assignment
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ADD / EDIT ASSIGNMENT -->
+
+        <div class="content-card add-form-card" *ngIf="showAddForm">
+
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+
+                {{
+                isEditMode
+                ? 'Edit Assignment'
+                : 'Add Assignment'
+                }}
+
+              </h2>
+
+
+              <p>
+
+                {{
+                isEditMode
+                ? 'Update assignment details'
+                : 'Create a new assignment for students'
+                }}
+
+              </p>
+
+            </div>
+
+
+            <button class="close-btn" type="button" (click)="closeAddForm()">
+
+              ✕
+
+            </button>
+
+          </div>
+
+
+          <form class="assignment-form" (ngSubmit)="
+              isEditMode
+                ? updateAssignment()
+                : createAssignment()
+            ">
+
+
+            <div class="form-grid">
+
+
+              <!-- TEACHER -->
+
+              <div class="form-group">
+
+                <label>
+                  Teacher ID
+                </label>
+
+                <input type="number" name="teacherId" [(ngModel)]="newAssignment.teacherId" min="1" required>
+
+              </div>
+
+
+              <!-- TITLE -->
+
+              <div class="form-group">
+
+                <label>
+                  Assignment Title *
+                </label>
+
+                <input type="text" name="title" [(ngModel)]="newAssignment.title" placeholder="Enter assignment title"
+                  required>
+
+              </div>
+
+
+              <!-- DUE DATE -->
+
+              <div class="form-group">
+
+                <label>
+                  Due Date *
+                </label>
+
+                <input type="datetime-local" name="dueDate" [(ngModel)]="newAssignment.dueDate" required>
+
+              </div>
+
+
+              <!-- MARKS -->
+
+              <div class="form-group">
+
+                <label>
+                  Total Marks *
+                </label>
+
+                <input type="number" name="totalMarks" [(ngModel)]="newAssignment.totalMarks" min="1" placeholder="100"
+                  required>
+
+              </div>
+
+
+              <!-- DESCRIPTION -->
+
+              <div class="form-group full-width">
+
+                <label>
+                  Description
+                </label>
+
+                <textarea name="description" [(ngModel)]="newAssignment.description" rows="4"
+                  placeholder="Enter assignment description">
+                </textarea>
+
+              </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+              <button type="button" class="secondary-btn" (click)="closeAddForm()">
+
+                Cancel
+
+              </button>
+
+
+              <button *ngIf="!isEditMode" type="submit" class="primary-btn" [disabled]="isSaving">
+
+                {{
+                isSaving
+                ? 'Creating...'
+                : 'Create Assignment'
+                }}
+
+              </button>
+
+
+              <button *ngIf="isEditMode" type="submit" class="primary-btn" [disabled]="isSaving">
+
+                {{
+                isSaving
+                ? 'Updating...'
+                : 'Update Assignment'
+                }}
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+
+        <!-- ASSIGNMENT TABLE -->
+
+        <div class="content-card">
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Assignments
+              </h2>
+
+              <p>
+                All assignments available in the system
+              </p>
+
+            </div>
+
+
+            <button class="primary-btn" type="button" (click)="openAddForm()">
+
+              + Add Assignment
+
+            </button>
+
+          </div>
+
+
+          <div class="table-wrapper">
+
+            <table>
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    Assignment
+                  </th>
+
+                  <th>
+                    Description
+                  </th>
+
+                  <th>
+                    Due Date
+                  </th>
+
+                  <th>
+                    Total Marks
+                  </th>
+
+                  <th>
+                    Status
+                  </th>
+
+                  <th>
+                    Action
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+                <tr *ngFor="let assignment of assignments">
+
+
+                  <td>
+
+                    <strong>
+                      {{ assignment.title }}
+                    </strong>
+
+                    <span class="sub-text">
+                      Assignment
+                    </span>
+
+                  </td>
+
+
+                  <td>
+
+                    {{ assignment.description || '-' }}
+
+                  </td>
+
+
+                  <td>
+
+                    {{
+                    assignment.dueDate
+                    | date:'dd MMM yyyy, hh:mm a'
+                    }}
+
+                  </td>
+
+
+                  <td>
+
+                    <strong>
+                      {{ assignment.totalMarks }}
+                    </strong>
+
+                  </td>
+
+
+                  <td>
+
+                    <span class="status active-status">
+                      Active
+                    </span>
+
+                  </td>
+
+
+                  <td>
+
+                    <button type="button" class="action-btn" (click)="viewAssignment(assignment)">
+
+                      View
+
+                    </button>
+
+
+                    <button type="button" class="action-btn" (click)="editAssignment(assignment)">
+
+                      Edit
+
+                    </button>
+
+
+                    <button type="button" class="action-btn delete-btn" (click)="deleteAssignment(assignment.id)">
+
+                      Delete
+
+                    </button>
+
+                  </td>
+
+                </tr>
+
+
+                <tr *ngIf="assignments.length === 0">
+
+                  <td colspan="6" class="no-data">
+
+                    No assignments found.
+
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- STUDENTS -->
+      <!-- ================================================= -->
+
+      <div *ngIf="activePage === 'students'">
+
+        <div class="content-card">
+
+
+          <!-- HEADER -->
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Students
+              </h2>
+
+              <p>
+                Manage registered students
+              </p>
+
+            </div>
+
+
+            <button class="primary-btn" type="button" (click)="openStudentForm()">
+
+              + Add Student
+
+            </button>
+
+          </div>
+
+
+          <!-- STUDENT FORM -->
+
+          <div class="student-form" *ngIf="showStudentForm">
+
+
+            <h3>
+
+              {{
+              isStudentEditMode
+              ? 'Edit Student'
+              : 'Add Student'
+              }}
+
+            </h3>
+
+
+            <div class="form-grid">
+
+
+              <!-- NAME -->
+
+              <div class="form-group">
+
+                <label>
+                  Student Name *
+                </label>
+
+                <input type="text" [(ngModel)]="newStudent.name" name="studentName" placeholder="Enter student name">
+
+              </div>
+
+
+              <!-- STATUS -->
+
+              <div class="form-group">
+
+                <label>
+                  Status
+                </label>
+
+                <select [(ngModel)]="newStudent.isActive" name="studentStatus">
+
+                  <option [ngValue]="true">
+                    Active
+                  </option>
+
+                  <option [ngValue]="false">
+                    Inactive
+                  </option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+              <button type="button" class="secondary-btn" (click)="closeStudentForm()">
+
+                Cancel
+
+              </button>
+
+
+              <button type="button" class="primary-btn" [disabled]="isStudentSaving" (click)="
+                  isStudentEditMode
+                    ? updateStudent()
+                    : createStudent()
+                ">
+
+                {{
+                isStudentSaving
+                ? 'Saving...'
+                : (
+                isStudentEditMode
+                ? 'Update Student'
+                : 'Add Student'
+                )
+                }}
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- STUDENTS TABLE -->
+
+          <div class="table-wrapper">
+
+            <table>
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    ID
+                  </th>
+
+                  <th>
+                    Student Name
+                  </th>
+
+                  <th>
+                    Status
+                  </th>
+
+                  <th>
+                    Created Date
+                  </th>
+
+                  <th>
+                    Action
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+                <tr *ngFor="let student of students">
+
+
+                  <td>
+                    {{ student.id }}
+                  </td>
+
+
+                  <td>
+
+                    <strong>
+                      {{ student.name }}
+                    </strong>
+
+                  </td>
+
+
+                  <td>
+
+                    <span class="status-badge" [class.active]="student.isActive" [class.inactive]="!student.isActive">
+
+                      {{
+                      student.isActive
+                      ? 'Active'
+                      : 'Inactive'
+                      }}
+
+                    </span>
+
+                  </td>
+
+
+                  <td>
+
+                    {{
+                    student.createdDate
+                    | date:'dd MMM yyyy'
+                    }}
+
+                  </td>
+
+
+                  <td>
+
+                    <button type="button" class="action-btn" (click)="editStudent(student)">
+
+                      Edit
+
+                    </button>
+
+
+                    <button type="button" class="action-btn delete-btn" (click)="deleteStudent(student.id)">
+
+                      Delete
+
+                    </button>
+
+                  </td>
+
+                </tr>
+
+
+                <tr *ngIf="students.length === 0">
+
+                  <td colspan="5" class="no-data">
+
+                    No students found.
+
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- MY ASSIGNMENTS -->
+      <!-- ================================================= -->
+
+      <div *ngIf="activePage === 'my-assignments'">
+
+
+        <!-- ================= SUBMISSION FORM ================= -->
+
+        <div class="content-card" *ngIf="
+            showSubmissionForm &&
+            selectedSubmissionAssignment
+          ">
+
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Submit Assignment
+              </h2>
+
+              <p>
+
+                Submit your work for:
+
+                <strong>
+                  {{ selectedSubmissionAssignment.title }}
+                </strong>
+
+              </p>
+
+            </div>
+
+
+            <button type="button" class="close-btn" (click)="closeSubmissionForm()">
+
+              ✕
+
+            </button>
+
+          </div>
+
+
+          <!-- ASSIGNMENT DETAILS -->
+
+          <div class="assignment-details">
+
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Assignment
+              </span>
+
+              <strong>
+                {{ selectedSubmissionAssignment.title }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Due Date
+              </span>
+
+              <strong>
+
+                {{
+                selectedSubmissionAssignment.dueDate
+                | date:'dd MMM yyyy, hh:mm a'
+                }}
+
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Total Marks
+              </span>
+
+              <strong>
+                {{ selectedSubmissionAssignment.totalMarks }}
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- TEXT SUBMISSION -->
+
+          <div class="assignment-form">
+
+            <div class="form-group full-width">
+
+              <label>
+                Submission Text *
+              </label>
+
+              <textarea [(ngModel)]="submissionText" name="submissionText" rows="8"
+                placeholder="Write your assignment answer here...">
+              </textarea>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+              <button type="button" class="secondary-btn" (click)="closeSubmissionForm()">
+
+                Cancel
+
+              </button>
+
+
+              <button type="button" class="primary-btn" [disabled]="isSubmitting" (click)="submitAssignment()">
+
+                {{
+                isSubmitting
+                ? 'Submitting...'
+                : 'Submit Assignment'
+                }}
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ================= VIEW ASSIGNMENT ================= -->
+
+        <div class="content-card view-card" *ngIf="showView && selectedAssignment">
+
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Assignment Details
+              </h2>
+
+              <p>
+                View complete assignment information
+              </p>
+
+            </div>
+
+
+            <button class="close-btn" type="button" (click)="closeView()">
+
+              ✕
+
+            </button>
+
+          </div>
+
+
+          <div class="assignment-details">
+
+
+            <!-- TITLE -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Assignment Title
+              </span>
+
+              <strong>
+                {{ selectedAssignment.title }}
+              </strong>
+
+            </div>
+
+
+            <!-- DUE DATE -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Due Date
+              </span>
+
+              <strong>
+
+                {{
+                selectedAssignment.dueDate
+                | date:'dd MMM yyyy, hh:mm a'
+                }}
+
+              </strong>
+
+            </div>
+
+
+            <!-- MARKS -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Total Marks
+              </span>
+
+              <strong>
+                {{ selectedAssignment.totalMarks }}
+              </strong>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Status
+              </span>
+
+              <strong>
+
+                {{
+                selectedAssignment.isActive
+                ? 'Active'
+                : 'Inactive'
+                }}
+
+              </strong>
+
+            </div>
+
+
+            <!-- CREATED DATE -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                Created Date
+              </span>
+
+              <strong>
+
+                {{
+                selectedAssignment.createdDate
+                | date:'dd MMM yyyy, hh:mm a'
+                }}
+
+              </strong>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="detail-item full-width">
+
+              <span class="detail-label">
+                Description
+              </span>
+
+              <p class="full-description">
+
+                {{
+                selectedAssignment.description
+                || 'No description available.'
+                }}
+
+              </p>
+
+            </div>
+
+
+            <!-- CLOSE -->
+
+            <div class="form-actions">
+
+              <button type="button" class="secondary-btn" (click)="closeView()">
+
+                Close
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ================= MY ASSIGNMENTS TABLE ================= -->
+
+        <div class="content-card" *ngIf="!showView">
+
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                My Assignments
+              </h2>
+
+              <p>
+                Assignments assigned to you
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="table-wrapper">
+
+            <table>
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    Assignment
+                  </th>
+
+                  <th>
+                    Description
+                  </th>
+
+                  <th>
+                    Due Date
+                  </th>
+
+                  <th>
+                    Total Marks
+                  </th>
+
+                  <th>
+                    Status
+                  </th>
+
+                  <th>
+                    Action
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+                <tr *ngFor="let assignment of assignments">
+
+
+                  <!-- ASSIGNMENT -->
+
+                  <td>
+
+                    <strong>
+                      {{ assignment.title }}
+                    </strong>
+
+                    <span class="sub-text">
+                      Assignment
+                    </span>
+
+                  </td>
+
+
+                  <!-- DESCRIPTION -->
+
+                  <td>
+
+                    {{
+                    assignment.description
+                    ? (
+                    assignment.description.length > 80
+                    ? (
+                    assignment.description
+                    | slice:0:80
+                    ) + '...'
+                    : assignment.description
+                    )
+                    : '-'
+                    }}
+
+                  </td>
+
+
+                  <!-- DUE DATE -->
+
+                  <td>
+
+                    {{
+                    assignment.dueDate
+                    | date:'dd MMM yyyy, hh:mm a'
+                    }}
+
+                  </td>
+
+
+                  <!-- MARKS -->
+
+                  <td>
+
+                    <strong>
+                      {{ assignment.totalMarks }}
+                    </strong>
+
+                  </td>
+
+
+                  <!-- STATUS -->
+
+                  <td>
+
+                    <span class="status active-status">
+
+                      {{
+                      assignment.isActive
+                      ? 'Active'
+                      : 'Inactive'
+                      }}
+
+                    </span>
+
+                  </td>
+
+
+                  <!-- ACTION -->
+
+                  <td>
+
+                    <button type="button" class="action-btn" (click)="viewAssignment(assignment)">
+
+                      View
+
+                    </button>
+
+
+                    <button type="button" class="action-btn" (click)="openSubmissionForm(assignment)">
+
+                      Submit
+
+                    </button>
+
+                  </td>
+
+                </tr>
+
+
+                <!-- NO DATA -->
+
+                <tr *ngIf="assignments.length === 0">
+
+                  <td colspan="6" class="no-data">
+
+                    No assignments available.
+
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- TEACHER MANAGEMENT -->
+      <!-- ================================================= -->
+
+      <div *ngIf="activePage === 'teachers'">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+          <div>
+
+            <h1>
+              Teacher Management
+            </h1>
+
+            <p>
+              Manage teachers in the assignment portal
+            </p>
+
+          </div>
+
+
+          <button type="button" class="primary-btn" (click)="openTeacherForm()">
+
+            + Add Teacher
+
+          </button>
+
+        </div>
+
+
+        <!-- TEACHER FORM -->
+
+        <div class="content-card" *ngIf="showTeacherForm">
+
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+
+                {{
+                isTeacherEditMode
+                ? 'Edit Teacher'
+                : 'Add New Teacher'
+                }}
+
+              </h2>
+
+              <p>
+
+                {{
+                isTeacherEditMode
+                ? 'Update teacher information'
+                : 'Enter teacher information'
+                }}
+
+              </p>
+
+            </div>
+
+
+            <button type="button" class="close-btn" (click)="closeTeacherForm()">
+
+              ✕
+
+            </button>
+
+          </div>
+
+
+          <div class="assignment-form">
+
+
+            <!-- NAME -->
+
+            <div class="form-group full-width">
+
+              <label>
+                Teacher Name
+              </label>
+
+              <input type="text" [(ngModel)]="newTeacher.name" name="teacherName" placeholder="Enter teacher name">
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="form-group">
+
+              <label>
+                Status
+              </label>
+
+              <select [(ngModel)]="newTeacher.isActive" name="teacherStatus">
+
+                <option [ngValue]="true">
+                  Active
+                </option>
+
+                <option [ngValue]="false">
+                  Inactive
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+              <button type="button" class="secondary-btn" (click)="closeTeacherForm()">
+
+                Cancel
+
+              </button>
+
+
+              <button type="button" class="primary-btn" [disabled]="isTeacherSaving" (click)="
+                  isTeacherEditMode
+                    ? updateTeacher()
+                    : createTeacher()
+                ">
+
+                {{
+                isTeacherSaving
+                ? 'Saving...'
+                : (
+                isTeacherEditMode
+                ? 'Update Teacher'
+                : 'Add Teacher'
+                )
+                }}
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- TEACHER TABLE -->
+
+        <div class="content-card">
+
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Teachers
+              </h2>
+
+              <p>
+
+                Total Teachers:
+                <strong>
+                  {{ teachers.length }}
+                </strong>
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- EMPTY -->
+
+          <div class="empty-state" *ngIf="teachers.length === 0">
+
+            <h3>
+              No teachers found
+            </h3>
+
+            <p>
+              Click "Add Teacher" to create a teacher.
+            </p>
+
+          </div>
+
+
+          <!-- TABLE -->
+
+          <div class="table-container" *ngIf="teachers.length > 0">
+
+            <table class="data-table">
+
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    ID
+                  </th>
+
+                  <th>
+                    Teacher Name
+                  </th>
+
+                  <th>
+                    Status
+                  </th>
+
+                  <th>
+                    Created Date
+                  </th>
+
+                  <th>
+                    Actions
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+                <tr *ngFor="let teacher of teachers">
+
+
+                  <td>
+                    {{ teacher.id }}
+                  </td>
+
+
+                  <td>
+
+                    <strong>
+                      {{ teacher.name }}
+                    </strong>
+
+                  </td>
+
+
+                  <td>
+
+                    <span class="status-badge" [ngClass]="
+                        teacher.isActive
+                          ? 'active'
+                          : 'pending'
+                      ">
+
+                      {{
+                      teacher.isActive
+                      ? 'Active'
+                      : 'Inactive'
+                      }}
+
+                    </span>
+
+                  </td>
+
+
+                  <td>
+
+                    {{
+                    teacher.createdDate
+                    | date:'dd MMM yyyy'
+                    }}
+
+                  </td>
+
+
+                  <td>
+
+                    <div class="action-buttons">
+
+
+                      <button type="button" class="action-btn" (click)="editTeacher(teacher)">
+
+                        Edit
+
+                      </button>
+
+
+                      <button type="button" class="delete-btn" (click)="deleteTeacher(teacher.id)">
+
+                        Delete
+
+                      </button>
+
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- SUBMISSIONS -->
+      <!-- ================================================= -->
+
+      <div *ngIf="activePage === 'submissions'">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+          <div>
+
+            <h1>
+              Submissions
+            </h1>
+
+            <p>
+              View and review student assignment submissions
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- ================= REVIEW FORM ================= -->
+
+        <div class="content-card" *ngIf="showReviewForm && selectedReviewSubmission">
+
+          <!-- HEADER -->
+          <div class="card-header">
+
+            <div>
+              <h2>Review Submission</h2>
+
+              <p>
+                Student ID:
+                <strong>
+                  {{ selectedReviewSubmission.studentId }}
+                </strong>
+              </p>
+            </div>
+
+            <button type="button" class="close-btn" (click)="closeReviewForm()">
+              ✕
+            </button>
+
+          </div>
+
+
+          <!-- ================= SUBMISSION DETAILS ================= -->
+
+          <div class="assignment-details">
+
+            <!-- SUBMISSION TEXT -->
+
+            <div class="detail-item full-width">
+
+              <span class="detail-label">
+                Submission Text
+              </span>
+
+              <p class="full-description">
+                {{
+                selectedReviewSubmission.submissionText
+                || 'No submission text provided.'
+                }}
+              </p>
+
+            </div>
+
+
+            <!-- AI MARKS -->
+
+            <div class="detail-item">
+
+              <span class="detail-label">
+                🤖 AI Suggested Marks
+              </span>
+
+              <strong>
+                {{
+                selectedReviewSubmission.aiMarks ?? 'Not available'
+                }}
+              </strong>
+
+            </div>
+
+
+            <!-- AI FEEDBACK -->
+
+            <div class="detail-item full-width">
+
+              <span class="detail-label">
+                🤖 AI Feedback
+              </span>
+
+              <p class="full-description ai-feedback" *ngIf="selectedReviewSubmission.aiFeedback">
+
+                {{
+                selectedReviewSubmission.aiFeedback
+                }}
+
+              </p>
+
+              <p class="full-description" *ngIf="!selectedReviewSubmission.aiFeedback">
+
+                No AI feedback available.
+                Click "AI Review" to generate feedback.
+
+              </p>
+
+            </div>
+
+
+            <!-- ================= FINAL TEACHER REVIEW ================= -->
+
+            <div class="assignment-form">
+
+              <!-- FINAL MARKS -->
+
+              <div class="form-group">
+
+                <label>
+                  Final Marks
+                </label>
+
+                <input type="number" [(ngModel)]="reviewMarks" name="reviewMarks" min="0"
+                  placeholder="Enter final marks">
+
+              </div>
+
+
+              <!-- TEACHER FEEDBACK -->
+
+              <div class="form-group full-width">
+
+                <label>
+                  Teacher Feedback
+                </label>
+
+                <textarea [(ngModel)]="reviewFeedback" name="reviewFeedback" rows="5"
+                  placeholder="Write feedback for the student..."></textarea>
+
+              </div>
+
+
+              <!-- ONLY ONE ACTION SECTION -->
+
+              <div class="form-actions">
+
+                <button type="button" class="secondary-btn" (click)="closeReviewForm()">
+
+                  Cancel
+
+                </button>
+
+
+                <button type="button" class="primary-btn" [disabled]="isReviewing" (click)="saveReview()">
+
+                  {{
+                  isReviewing
+                  ? 'Saving...'
+                  : 'Save Review'
+                  }}
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+
+
+        <!-- ================= ASSIGNMENT SELECTION ================= -->
+
+        <div class="content-card">
+
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Select Assignment
+              </h2>
+
+              <p>
+                Choose an assignment to view student submissions
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="assignment-form">
+
+
+            <div class="form-group full-width">
+
+              <label>
+                Select Assignment
+              </label>
+
+
+              <select [(ngModel)]="selectedSubmissionAssignmentId" (change)="onSubmissionAssignmentChange()">
+
+
+                <option [ngValue]="null">
+
+                  -- Select Assignment --
+
+                </option>
+
+
+                <option *ngFor="let assignment of assignments" [ngValue]="assignment.id">
+
+                  {{ assignment.title }}
+
+                </option>
+
+
+              </select>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ================= SUBMISSIONS TABLE ================= -->
+
+        <div class="content-card" *ngIf="
+            selectedSubmissionAssignmentId !== null
+          ">
+
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Student Submissions
+              </h2>
+
+              <p>
+
+                Total Submissions:
+
+                <strong>
+                  {{ submissions.length }}
+                </strong>
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- NO SUBMISSIONS -->
+
+          <div *ngIf="submissions.length === 0" class="empty-state">
+
+            <h3>
+              No submissions found
+            </h3>
+
+            <p>
+              No student has submitted this assignment yet.
+            </p>
+
+          </div>
+
+
+          <!-- TABLE -->
+
+          <div class="table-container" *ngIf="submissions.length > 0">
+
+
+            <table class="data-table">
+
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    Student ID
+                  </th>
+
+                  <th>
+                    Submission
+                  </th>
+
+                  <th>
+                    Submitted On
+                  </th>
+
+                  <th>
+                    Marks
+                  </th>
+                  <th>AI MARKS</th>
+                  <th>
+                    Feedback
+                  </th>
+
+                  <th>
+                    Action
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+                <tr *ngFor="let submission of submissions">
+
+                  <!-- STUDENT ID -->
+
+                  <td>
+                    {{ submission.studentId }}
+                  </td>
+
+
+                  <!-- SUBMISSION -->
+
+                  <td>
+                    {{ submission.submissionText }}
+                  </td>
+
+
+                  <!-- SUBMITTED ON -->
+
+                  <td>
+                    {{ submission.submissionDate || '-' }}
+                  </td>
+
+
+                  <!-- TEACHER MARKS -->
+
+                  <td>
+
+                    <span *ngIf="
+          submission.marks !== null &&
+          submission.marks !== undefined
+        ">
+
+                      {{ submission.marks }}
+
+                    </span>
+
+                    <span *ngIf="
+          submission.marks === null ||
+          submission.marks === undefined
+        ">
+
+                      Not Reviewed
+
+                    </span>
+
+                  </td>
+
+
+                  <!-- AI SUGGESTED MARKS -->
+
+                  <td>
+
+                    <span *ngIf="
+          submission.aiMarks !== null &&
+          submission.aiMarks !== undefined
+        ">
+
+                      🤖 {{ submission.aiMarks }}
+
+                    </span>
+
+                    <span *ngIf="
+          submission.aiMarks === null ||
+          submission.aiMarks === undefined
+        ">
+
+                      Not Reviewed
+
+                    </span>
+
+                  </td>
+
+
+                  <!-- FEEDBACK -->
+
+                  <td>
+
+                    <!-- Teacher Feedback -->
+
+                    <div *ngIf="submission.feedback">
+
+                      <strong>Teacher:</strong>
+
+                      {{
+                      submission.feedback.length > 60
+                      ? (submission.feedback | slice:0:60) + '...'
+                      : submission.feedback
+                      }}
+
+                    </div>
+
+
+                    <!-- AI Feedback -->
+
+                    <div *ngIf="submission.aiFeedback">
+
+                      <strong>🤖 AI:</strong>
+
+                      {{
+                      submission.aiFeedback.length > 100
+                      ? (submission.aiFeedback | slice:0:100) + '...'
+                      : submission.aiFeedback
+                      }}
+
+                    </div>
+
+
+                    <span *ngIf="
+          !submission.feedback &&
+          !submission.aiFeedback
+        ">
+
+                      -
+
+                    </span>
+
+                  </td>
+
+
+                  <!-- ACTION -->
+
+                  <td>
+
+                    <button type="button" class="action-btn" (click)="openReviewForm(submission)">
+
+                      Review
+
+                    </button>
+
+                    <button type="button" class="btn-ai" (click)="aiReviewSubmission(submission)"
+                      [disabled]="isReviewing">
+
+                      {{ isReviewing ? 'AI Reviewing...' : 'AI Review' }}
+
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- MY SUBMISSIONS -->
+      <!-- ================================================= -->
+
+      <div *ngIf="activePage === 'my-submissions'">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+          <div>
+
+            <h1>
+              My Submissions
+            </h1>
+
+            <p>
+              View your submitted assignments and teacher feedback
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- LOADING -->
+
+        <div class="content-card" *ngIf="isLoadingMySubmissions">
+
+
+          <div class="empty-state">
+
+            <h3>
+              Loading submissions...
+            </h3>
+
+            <p>
+              Please wait.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- NO SUBMISSIONS -->
+
+        <div class="content-card" *ngIf="
+            !isLoadingMySubmissions &&
+            mySubmissions.length === 0
+          ">
+
+
+          <div class="empty-state">
+
+            <h3>
+              No submissions found
+            </h3>
+
+            <p>
+              You have not submitted any assignment yet.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- SUBMISSIONS TABLE -->
+
+        <div class="content-card" *ngIf="
+            !isLoadingMySubmissions &&
+            mySubmissions.length > 0
+          ">
+
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Submitted Assignments
+              </h2>
+
+              <p>
+
+                Total:
+
+                <strong>
+                  {{ mySubmissions.length }}
+                </strong>
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="table-container">
+
+
+            <table class="data-table">
+
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    Assignment
+                  </th>
+
+                  <th>
+                    Submission
+                  </th>
+
+                  <th>
+                    Submitted On
+                  </th>
+
+                  <th>
+                    Marks
+                  </th>
+                  <th>AI Marks</th>
+
+                  <th>
+                    Feedback
+                  </th>
+
+                  <th>
+                    Status
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+
+                <tr *ngFor="let submission of mySubmissions">
+
+
+                  <!-- ASSIGNMENT -->
+
+                  <td>
+
+                    {{ getAssignmentTitle(submission.assignmentId) }}
+
+                  </td>
+
+
+                  <!-- SUBMISSION -->
+
+                  <td>
+
+                    <span *ngIf="submission.submissionText">
+
+                      {{
+                      submission.submissionText.length > 60
+                      ? (
+                      submission.submissionText
+                      | slice:0:60
+                      ) + '...'
+                      : submission.submissionText
+                      }}
+
+                    </span>
+
+
+                    <span *ngIf="!submission.submissionText">
+
+                      -
+
+                    </span>
+
+                  </td>
+
+
+                  <!-- DATE -->
+
+                  <td>
+
+                    {{
+                    submission.submissionDate
+                    ? (
+                    submission.submissionDate
+                    | date:'dd MMM yyyy, hh:mm a'
+                    )
+                    : '-'
+                    }}
+
+                  </td>
+
+
+                  <!-- TEACHER MARKS -->
+
+                  <td>
+
+                    <strong>Teacher:</strong>
+
+                    <span *ngIf="
+      submission.marks !== null &&
+      submission.marks !== undefined
+    ">
+
+                      {{ submission.marks }}
+
+                    </span>
+
+                    <span *ngIf="
+      submission.marks === null ||
+      submission.marks === undefined
+    ">
+
+                      Not Reviewed
+
+                    </span>
+
+                  </td>
+
+
+                  <!-- AI SUGGESTED MARKS -->
+
+                  <td>
+
+                    <strong>🤖 AI:</strong>
+
+                    <span *ngIf="
+      submission.aiMarks !== null &&
+      submission.aiMarks !== undefined
+    ">
+
+                      {{ submission.aiMarks }}
+
+                    </span>
+
+                    <span *ngIf="
+      submission.aiMarks === null ||
+      submission.aiMarks === undefined
+    ">
+
+                      Not Reviewed
+
+                    </span>
+
+                  </td>
+
+
+
+                  <!-- FEEDBACK -->
+
+                  <td>
+
+                    <!-- Teacher Feedback -->
+
+                    <div *ngIf="submission.feedback">
+
+                      <strong>Teacher:</strong>
+
+                      {{
+                      submission.feedback.length > 60
+                      ? (
+                      submission.feedback
+                      | slice:0:60
+                      ) + '...'
+                      : submission.feedback
+                      }}
+
+                    </div>
+
+
+                    <!-- AI Feedback -->
+
+                    <div *ngIf="submission.aiFeedback">
+
+                      <strong>🤖 AI:</strong>
+
+                      {{
+                      submission.aiFeedback.length > 100
+                      ? (
+                      submission.aiFeedback
+                      | slice:0:100
+                      ) + '...'
+                      : submission.aiFeedback
+                      }}
+
+                    </div>
+
+
+                    <!-- No Feedback -->
+
+                    <span *ngIf="
+      !submission.feedback &&
+      !submission.aiFeedback
+    ">
+
+                      -
+
+                    </span>
+
+                  </td>
+
+                  <!-- STATUS -->
+
+                  <td>
+
+                    <span class="status-badge" [ngClass]="
+                        submission.marks !== null &&
+                        submission.marks !== undefined
+                          ? 'active'
+                          : 'pending'
+                      ">
+
+
+                      {{
+                      submission.marks !== null &&
+                      submission.marks !== undefined
+                      ? 'Reviewed'
+                      : 'Pending Review'
+                      }}
+
+
+                    </span>
+
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- SETTINGS -->
+      <!-- ================================================= -->
+
+      <div *ngIf="activePage === 'settings'">
+
+
+        <div class="content-card">
+
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Settings
+              </h2>
+
+              <p>
+                Manage your portal settings
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="empty-page">
+
+
+            <div class="empty-icon">
+              ⚙
+            </div>
+
+
+            <h3>
+              Settings
+            </h3>
+
+
+            <p>
+              Settings options will be available here.
+            </p>
+
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </main>
+
+</div>
